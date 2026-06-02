@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 4: Розгалужений обчислювальний процес</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+     
+    <p><button onclick="location.href='index.html'">Повернутися до меню</button></p>
+    
+    <h2>Завдання 4: Обчислення функції Z(x) (Варіант 14)</h2>
+    
+    <script type="text/javascript">
+        var startX = parseFloat(prompt("Введіть початкове значення x:", "-6"));
+        var endX = parseFloat(prompt("Введіть кінцеве значення x:", "6"));
+        var stepX = parseFloat(prompt("Введіть крок зміни x:", "2"));
+
+        document.write("<table>");
+        document.write("<tr><th>x</th><th>Z(x)</th></tr>");
+
+        for (var x = startX; x <= endX; x += stepX) {
+            var z;
+            
+            if (x < 2) {
+                z = Math.sin(3 * x) + 1;
+            } else if (x === 2) {
+                z = Math.cos(Math.pow(x, 2));
+            } else if (x > 2) {
+                // lg x - це десятковий логарифм (log10)
+                z = Math.log10(x) + Math.sqrt(x); 
+            }
+            
+            // Якщо для певного X логарифм чи корінь не існує, відловлюємо NaN
+            var displayZ = isNaN(z) ? "Не визначено" : z.toFixed(4);
+
+            document.write("<tr><td>" + x.toFixed(1) + "</td><td>" + displayZ + "</td></tr>");
+        }
+        
+        document.write("</table>");
+    </script>
+
+</body>
+</html>
